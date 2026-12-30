@@ -1,0 +1,31 @@
+tagline = "Turn HTML email into a plain-text alternative for Laravel."
+lead = "Render one view for both parts of a receipt. Keep links, quoted replies and table columns readable."
+install = "go get github.com/bowerbird-si/laravel-go-html-to-text@v0.1.0"
+
+[[feature]]
+title = "One view"
+text = "Set HTML and text together on a Laravel 0.7 message."
+
+[[feature]]
+title = "Links and images"
+text = "Keep the destination or show just the label. Images use their title or alternative text."
+
+[[feature]]
+title = "Quoted replies"
+text = "Nested quotes get a marker for each level."
+
+[[feature]]
+title = "Office mail"
+text = "Recognize Office paragraphs and skip conditional comments."
+
+[[example]]
+title = "Make a receipt"
+text = "Set both parts from one view."
+lang = "go"
+code = "package receipt\n\nimport (\n    \"context\"\n    \"go.laravel.com/mail\"\n    \"github.com/bowerbird-si/laravel-go-html-to-text/laravelhtmltotext\"\n)\n\nfunc receipt(ctx context.Context) (mail.Message, error) {\n    return laravelhtmltotext.FromView(ctx, mail.Message{\n        Subject: \"Receipt\", View: \"mail.receipt\", Data: map[string]any{\"total\": 42},\n    })\n}"
+
+[[example]]
+title = "Make a preview"
+text = "Leave out labeled destinations."
+lang = "go"
+code = "package receipt\n\nimport \"github.com/bowerbird-si/laravel-go-html-to-text\"\n\nfunc preview(html string) (string, error) {\n    return (htmltotext.Options{DropLinks: true}).Convert(html)\n}"

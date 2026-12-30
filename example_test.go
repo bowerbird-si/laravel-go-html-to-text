@@ -8,6 +8,7 @@ import (
 
 // The quick start: the README shows this example, and CI runs it.
 func Example() {
-	fmt.Println(htmltotext.Version != "")
-	// Output: true
+	text, err := htmltotext.Convert("<p>Order <a href='/42'>details</a></p>")
+	fmt.Println(text, err)
+	// Output: Order [details](/42) <nil>
 }
