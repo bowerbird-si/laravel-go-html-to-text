@@ -16,7 +16,7 @@ var (
 	// ErrInput reports an oversized message.
 	ErrInput = errors.New("reduce HTML to 2 MiB or less")
 	// ErrDepth reports too many open elements.
-	ErrDepth = errors.New("reduce nesting to 64 elements or fewer")
+	ErrDepth = errors.New("reduce nesting to 256 elements or fewer")
 	// ErrOutput reports excess output or intermediate work.
 	ErrOutput = errors.New("reduce text or nested quotes")
 	// ErrCharset reports unsupported or invalid encoding.
@@ -97,7 +97,7 @@ func (o Options) Convert(s string) (string, error) {
 			if d.err != nil {
 				return "", d.err
 			}
-			if len(d.stack) > 64 {
+			if len(d.stack) > 256 {
 				return "", ErrDepth
 			}
 			f := &frame{name: t.Data, pre: d.top().pre || t.Data == "pre"}
